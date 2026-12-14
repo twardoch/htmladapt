@@ -7,6 +7,7 @@ HTMLAdapt is a Python-based tool for bidirectional HTML document transformation 
 HTMLAdapt implements a sophisticated two-phase workflow:
 
 ### 1. Extract Phase
+
 Transforms a complex original HTML document into two complementary representations:
 
 - Superset Document: The original HTML enhanced with unique IDs on all text-containing elements
@@ -20,6 +21,7 @@ map_html, comp_html = tool.extract(original_html)
 ```
 
 ### 2. Merge Phase
+
 Intelligently recombines edited content with the original structure using advanced reconciliation algorithms:
 
 ```python
@@ -36,12 +38,14 @@ final_html = tool.merge(
 Maintains all original HTML structure, CSS classes, JavaScript references, and formatting while allowing content modification.
 
 Uses multiple sophisticated algorithms to match content between versions:
+
 - Perfect ID matching for unchanged elements
 - Hash-based signatures for content similarity
 - Fuzzy matching for modified text
 - LLM integration for ambiguous cases
 
 Optimized for large documents with:
+
 - lxml parser for speed (2-3x faster than alternatives)
 - O(n) hash-based matching for most cases
 - Memory-efficient processing
@@ -159,27 +163,32 @@ final_docs = tool.merge(updated_text, docs_text, superset, documentation_html)
 HTMLAdapt uses a multi-layered approach to ensure reliable HTML processing:
 
 ### Layer 1: Robust HTML Parsing
+
 - Primary: BeautifulSoup with lxml backend for performance
 - Fallback: html.parser for malformed HTML
 - Error Recovery: Automatic tag closure and structure repair
 
 ### Layer 2: Intelligent ID Generation
+
 - Base36 encoding for compact, collision-free IDs
 - Hierarchical numbering for traceability
 - Collision detection and prevention
 
 ### Layer 3: Multi-Strategy Matching
+
 1. Perfect Matching: Identical ID preservation (fastest)
-2. Hash Matching: Content signature comparison (fast)
-3. Fuzzy Matching: Similarity scoring with difflib (accurate)
-4. LLM Matching: Semantic understanding for edge cases (most accurate)
+1. Hash Matching: Content signature comparison (fast)
+1. Fuzzy Matching: Similarity scoring with difflib (accurate)
+1. LLM Matching: Semantic understanding for edge cases (most accurate)
 
 ### Layer 4: Structural Analysis
+
 - LCS algorithms for sequence reordering detection
 - Tree diff algorithms for hierarchical changes
 - Conflict identification for manual resolution
 
 ### Layer 5: Smart Reconciliation
+
 - Three-way merge logic from version control systems
 - Contextual conflict resolution using minimal LLM calls
 - Fallback heuristics for offline operation
@@ -199,25 +208,31 @@ HTMLAdapt gracefully handles common HTML issues:
 ### Core Classes
 
 #### `HTMLExtractMergeTool`
+
 Main interface for extraction and merging operations.
 
 Methods:
+
 - `extract(html: str) -> Tuple[str, str]`: Create superset and subset
 - `merge(edited: str, subset: str, superset: str, original: str) -> str`: Merge content
 
 #### `ProcessingConfig`
+
 Configuration object for customizing behavior.
 
 Parameters:
+
 - `id_prefix: str`: Prefix for generated IDs (default: "xhq")
 - `simi_level: float`: Minimum similarity for fuzzy matching (default: 0.7)
 - `llm_use: bool`: Use LLM for conflicts (default: False)
 - `perf: str`: Processing profile - fast|balanced|accurate (default: "balanced")
 
 #### `LLMReconciler`
+
 Interface for LLM-powered conflict resolution.
 
 Parameters:
+
 - `api_key: str`: OpenAI API key
 - `model: str`: Model name (default: "gpt-4o-mini")
 - `max_context_tokens: int`: Maximum tokens per request (default: 1000)
@@ -306,20 +321,26 @@ fire rich pytest pytest-cov; uv sync</code></item><item>Use <code inline="true">
 locations</item><item>Check existing code with <code inline="true">.venv</code> folder to scan and
 consult dependency source code</item><item>Run <code inline="true">DIR="."; uvx codetoprompt --compress --output
 "$DIR/llms.txt" --respect-gitignore --cxml --exclude
-"*.svg,.specstory,*.md,*.txt,ref,testdata,*.lock,*.svg" "$DIR"</code> to get a
+"*.svg,.specstory,*.md,*.txt,ref,testdata,*.lock,\*.svg" "$DIR"</code> to get a
 condensed snapshot of the codebase into <code inline="true">llms.txt</code></item><item>As you work, consult with the tools like <code inline="true">codex</code>, <code inline="true">codex-reply</code>, <code inline="true">ask-gemini</code>, <code inline="true">web_search_exa</code>, <code inline="true">deep-research-tool</code>
 and <code inline="true">perplexity_ask</code> if needed</item><item><b>Use pytest-watch for continuous testing:</b><code inline="true">uvx pytest-watch</code></item></list></cp><cp caption="Verification Tools"><list><item><code inline="true">uvx hatch test</code> - Run tests verbosely, stop on first
 failure</item><item><code inline="true">python -c "import package; print(package.__version__)"</code>
+
 - Verify package installation</item><item><code inline="true">python -m py_compile file.py</code> - Check syntax without
-running</item><item><code inline="true">uvx mypy file.py</code> - Type checking</item><item><code inline="true">uvx bandit -r .</code> - Security checks</item></list></cp></section><section><h>4. File Management</h><cp caption="File Path Tracking"><list><item><b>MANDATORY</b>: In every source file, maintain a <code inline="true">
-this_file</code> record showing the path relative to project root</item><item>Place <code inline="true">this_file</code> record near the top: <list><item>As a comment after shebangs in code files</item><item>In YAML frontmatter for Markdown files</item></list></item><item>Update paths when moving files</item><item>Omit leading <code inline="true">./</code></item><item>Check <code inline="true">this_file</code> to confirm you're editing the right
-file</item></list></cp><cp caption="Test File Organization"><list><item>Test files go in <code inline="true">tests/</code> directory</item><item>Mirror source structure: <code inline="true">src/module.py</code> → <code inline="true">tests/test_module.py</code></item><item>Each test file starts with <code inline="true">test_</code></item><item>Keep tests close to code they test</item><item>One test file per source file maximum</item></list></cp></section><section><h>5. Python-Specific Guidelines</h><cp caption="PEP Standards"><list><item>PEP 8: Use consistent formatting and naming, clear descriptive names</item><item>PEP 20: Keep code simple and explicit, prioritize readability over cleverness</item><item>PEP 257: Write clear, imperative docstrings</item><item>Use type hints in their simplest form (list, dict, | for unions)</item></list></cp><cp caption="Modern Python Practices"><list><item>Use f-strings and structural pattern matching where appropriate</item><item>Write modern code with <code inline="true">pathlib</code></item><item>ALWAYS add "verbose" mode loguru-based logging & debug-log</item><item>Use <code inline="true">uv add</code></item><item>Use <code inline="true">uv pip install</code> instead of <code inline="true">pip
-install</code></item><item>Prefix Python CLI tools with <code inline="true">python -m</code></item><item><b>Always use type hints</b> - they catch bugs and document code</item><item><b>Use dataclasses or Pydantic</b> for data structures</item></list></cp><cp caption="Package-First Python"><list><item><b>ALWAYS use uv for package management</b></item><item>Before any custom code: <code inline="true">uv add [package]</code></item><item>Common packages to always use: <list><item><code inline="true">httpx</code> for HTTP requests</item><item><code inline="true">pydantic</code> for data validation</item><item><code inline="true">rich</code> for terminal output</item><item><code inline="true">fire</code> for CLI interfaces</item><item><code inline="true">loguru</code> for logging</item><item><code inline="true">pytest</code> for testing</item><item><code inline="true">pytest-cov</code> for coverage</item><item><code inline="true">pytest-mock</code> for mocking</item></list></item></list></cp><cp caption="CLI Scripts Setup"><p>For CLI Python scripts, use <code inline="true">fire</code> & <code inline="true">
-rich</code>, and start with:</p><code lang="python">#!/usr/bin/env -S uv run -s
+  running</item><item><code inline="true">uvx mypy file.py</code> - Type checking</item><item><code inline="true">uvx bandit -r .</code> - Security checks</item></list></cp></section><section><h>4. File Management</h><cp caption="File Path Tracking"><list><item><b>MANDATORY</b>: In every source file, maintain a <code inline="true">
+  this_file</code> record showing the path relative to project root</item><item>Place <code inline="true">this_file</code> record near the top: <list><item>As a comment after shebangs in code files</item><item>In YAML frontmatter for Markdown files</item></list></item><item>Update paths when moving files</item><item>Omit leading <code inline="true">./</code></item><item>Check <code inline="true">this_file</code> to confirm you're editing the right
+  file</item></list></cp><cp caption="Test File Organization"><list><item>Test files go in <code inline="true">tests/</code> directory</item><item>Mirror source structure: <code inline="true">src/module.py</code> → <code inline="true">tests/test_module.py</code></item><item>Each test file starts with <code inline="true">test\_</code></item><item>Keep tests close to code they test</item><item>One test file per source file maximum</item></list></cp></section><section><h>5. Python-Specific Guidelines</h><cp caption="PEP Standards"><list><item>PEP 8: Use consistent formatting and naming, clear descriptive names</item><item>PEP 20: Keep code simple and explicit, prioritize readability over cleverness</item><item>PEP 257: Write clear, imperative docstrings</item><item>Use type hints in their simplest form (list, dict, | for unions)</item></list></cp><cp caption="Modern Python Practices"><list><item>Use f-strings and structural pattern matching where appropriate</item><item>Write modern code with <code inline="true">pathlib</code></item><item>ALWAYS add "verbose" mode loguru-based logging & debug-log</item><item>Use <code inline="true">uv add</code></item><item>Use <code inline="true">uv pip install</code> instead of <code inline="true">pip
+  install</code></item><item>Prefix Python CLI tools with <code inline="true">python -m</code></item><item><b>Always use type hints</b> - they catch bugs and document code</item><item><b>Use dataclasses or Pydantic</b> for data structures</item></list></cp><cp caption="Package-First Python"><list><item><b>ALWAYS use uv for package management</b></item><item>Before any custom code: <code inline="true">uv add [package]</code></item><item>Common packages to always use: <list><item><code inline="true">httpx</code> for HTTP requests</item><item><code inline="true">pydantic</code> for data validation</item><item><code inline="true">rich</code> for terminal output</item><item><code inline="true">fire</code> for CLI interfaces</item><item><code inline="true">loguru</code> for logging</item><item><code inline="true">pytest</code> for testing</item><item><code inline="true">pytest-cov</code> for coverage</item><item><code inline="true">pytest-mock</code> for mocking</item></list></item></list></cp><cp caption="CLI Scripts Setup"><p>For CLI Python scripts, use <code inline="true">fire</code> & <code inline="true">
+  rich</code>, and start with:</p><code lang="python">#!/usr/bin/env -S uv run -s
+
 # /// script
+
 # dependencies = ["PKG1", "PKG2"]
+
 # ///
+
 # this_file: PATH_TO_CURRENT_FILE</code></cp><cp caption="Post-Edit Python Commands"><code lang="bash">fd -e py -x uvx autoflake -i {}; fd -e py -x uvx pyupgrade
+
 --py312-plus {}; fd -e py -x uvx ruff check --output-format=github --fix
 --unsafe-fixes {}; fd -e py -x uvx ruff format --respect-gitignore --target-version
 py312 {}; uvx hatch test;</code></cp></section><section><h>6. Post-Work Activities</h><cp caption="Critical Reflection"><list><item>After completing a step, say "Wait, but" and do additional careful critical
@@ -354,8 +375,8 @@ no, don't add it)</item><item><b>Professionalism Trap:</b> Am I adding this beca
 (If yes, STOP immediately)</item></list></cp><cp caption="Complexity Warning Signs - STOP and Refactor Immediately If You Notice"><list><item>More than 10 Python files for a simple utility</item><item>Words like "enterprise", "production", "monitoring" in your code</item><item>Configuration files for your configuration system</item><item>More abstraction layers than user-facing features</item><item>Decorator functions that add "cross-cutting concerns"</item><item>Classes with names ending in "Manager", "Handler", "Framework", "System"</item><item>More than 3 levels of directory nesting in src/</item><item>Any file over 500 lines (except main CLI file)</item></list></cp><cp caption="Command Proliferation Prevention"><list><item><b>1-3 commands:</b> Perfect for simple utilities</item><item><b>4-7 commands:</b> Acceptable if each solves distinct user problems</item><item><b>8+ commands:</b> Strong warning sign, probably over-engineered</item><item><b>20+ commands:</b> Definitely over-engineered</item><item><b>40+ commands:</b> Enterprise bloat confirmed - immediate refactoring
 required</item></list></cp><cp caption="The One File Test"><p><b>Critical Question:</b> Could this reasonably fit in one Python file?</p><list><item>If yes, it probably should remain in one file</item><item>If spreading across multiple files, each file must solve a distinct user
 problem</item><item>Don't create files for "clean architecture" - create them for user value</item></list></cp><cp caption="Weekend Project Test"><p><b>Validation Question:</b> Could a developer rewrite this from scratch in
-a weekend?</p><list><item><b>If yes:</b> Appropriately sized for a simple utility</item><item><b>If no:</b> Probably over-engineered and needs simplification</item></list></cp><cp caption="User Story Validation - Every Feature Must Pass"><p><b>Format:</b> "As a user, I want to [specific action] so that I can [accomplish
-goal]"</p><p><b>Invalid Examples That Lead to Bloat:</b></p><list><item>"As a user, I want performance analytics so that I can optimize my CLI usage"
+a weekend?</p><list><item><b>If yes:</b> Appropriately sized for a simple utility</item><item><b>If no:</b> Probably over-engineered and needs simplification</item></list></cp><cp caption="User Story Validation - Every Feature Must Pass"><p><b>Format:</b> "As a user, I want to [specific action] so that I can \[accomplish
+goal\]"</p><p><b>Invalid Examples That Lead to Bloat:</b></p><list><item>"As a user, I want performance analytics so that I can optimize my CLI usage"
 → Nobody actually wants this</item><item>"As a user, I want production health monitoring so that I can ensure
 reliability" → It's a script, not a service</item><item>"As a user, I want intelligent caching with TTL eviction so that I can improve
 response times" → Just cache the basics</item></list><p><b>Valid Examples:</b></p><list><item>"As a user, I want to fetch model lists so that I can see available AI models"</item><item>"As a user, I want to save models to a file so that I can use them with other

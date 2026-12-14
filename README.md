@@ -18,6 +18,7 @@ HTMLAdapt solves these problems with algorithms that understand HTML structure a
 HTMLAdapt uses a two-phase workflow:
 
 ### 1. Extract Phase
+
 Transforms the original HTML into two representations:
 
 - **Superset Document**: Original HTML with unique IDs added to all text-containing elements
@@ -31,6 +32,7 @@ map_html, comp_html = tool.extract(original_html)
 ```
 
 ### 2. Merge Phase
+
 Recombines edited content with original structure using reconciliation algorithms:
 
 ```python
@@ -45,26 +47,33 @@ final_html = tool.merge(
 ## Key Features
 
 ### Structure Preservation
+
 Maintains all original HTML structure, CSS classes, JavaScript references, and formatting during content modification.
 
 ### Element Matching
+
 Uses multiple strategies to match content between versions:
+
 - **Perfect ID matching** for unchanged elements
 - **Hash-based signatures** for content similarity
 - **Fuzzy matching** for modified text
 - **LLM integration** for ambiguous cases
 
 ### Performance
+
 Optimized for large documents:
+
 - lxml parser for speed (2-3x faster than alternatives)
 - O(n) hash-based matching in most cases
 - Memory-efficient processing
 - Configurable performance profiles
 
 ### AI Conflict Resolution
+
 Integrates with Large Language Models to resolve complex matching scenarios that algorithms alone cannot handle.
 
 ### Error Handling
+
 Handles malformed HTML, deeply nested structures, and edge cases gracefully with fallback mechanisms.
 
 ## Installation
@@ -147,6 +156,7 @@ final_html = tool.merge(cnew_path, comp_html, map_html, original_html)
 ## Use Cases
 
 ### Website Translation
+
 Translate content while preserving CSS classes, JavaScript, and design.
 
 ```python
@@ -161,6 +171,7 @@ localized_webpage = tool.merge(translated_subset, subset, superset, webpage_html
 ```
 
 ### Content Management
+
 Edit HTML in a simplified interface while maintaining complex structure.
 
 ```python
@@ -175,6 +186,7 @@ updated_article = tool.merge(edited_content, editable_content, superset, article
 ```
 
 ### Documentation Maintenance
+
 Update docs while preserving code highlighting and navigation.
 
 ```python
@@ -193,27 +205,32 @@ final_docs = tool.merge(updated_text, docs_text, superset, documentation_html)
 HTMLAdapt uses a layered approach:
 
 ### Layer 1: HTML Parsing
+
 - **Primary**: BeautifulSoup with lxml backend
 - **Fallback**: html.parser for malformed HTML
 - **Error Recovery**: Automatic tag closure and structure repair
 
 ### Layer 2: ID Generation
+
 - **Base36 encoding** for compact IDs
 - **Hierarchical numbering** for traceability
 - **Collision detection** and prevention
 
 ### Layer 3: Matching Strategies
+
 1. **Perfect Matching**: Identical ID preservation (fastest)
-2. **Hash Matching**: Content signature comparison (fast)
-3. **Fuzzy Matching**: Similarity scoring with difflib (accurate)
-4. **LLM Matching**: Semantic understanding for edge cases (most accurate)
+1. **Hash Matching**: Content signature comparison (fast)
+1. **Fuzzy Matching**: Similarity scoring with difflib (accurate)
+1. **LLM Matching**: Semantic understanding for edge cases (most accurate)
 
 ### Layer 4: Structural Analysis
+
 - **LCS algorithms** for sequence reordering
 - **Tree diff** algorithms for hierarchical changes
 - **Conflict identification** for manual resolution
 
 ### Layer 5: Reconciliation
+
 - **Three-way merge** logic from version control
 - **Contextual conflict resolution** with minimal LLM calls
 - **Fallback heuristics** for offline operation
@@ -221,10 +238,10 @@ HTMLAdapt uses a layered approach:
 ## Performance
 
 | Document Size | Processing Time | Memory Usage | Recommended Profile |
-|---------------|----------------|--------------|-------------------|
-| < 1MB         | ~100ms         | 4-8MB        | balanced         |
-| 1-10MB        | ~1-5s          | 20-80MB      | fast             |
-| > 10MB        | ~5-30s         | 100-400MB    | fast             |
+| ------------- | --------------- | ------------ | ------------------- |
+| < 1MB         | ~100ms          | 4-8MB        | balanced            |
+| 1-10MB        | ~1-5s           | 20-80MB      | fast                |
+| > 10MB        | ~5-30s          | 100-400MB    | fast                |
 
 ## Error Handling
 
@@ -252,6 +269,7 @@ pytest tests/benchmarks/
 ```
 
 Test categories:
+
 - **Unit tests** for components
 - **Integration tests** for workflows
 - **Performance tests** with various document sizes
@@ -263,25 +281,31 @@ Test categories:
 ### Core Classes
 
 #### `HTMLExtractMergeTool`
+
 Main interface for extraction and merging.
 
 **Methods:**
+
 - `extract(html: str) -> Tuple[str, str]`: Create superset and subset
 - `merge(edited: str, subset: str, superset: str, original: str) -> str`: Merge content
 
 #### `ProcessingConfig`
+
 Configuration object.
 
 **Parameters:**
+
 - `id_prefix: str`: ID prefix (default: "xhq")
 - `simi_level: float`: Minimum similarity for fuzzy matching (default: 0.7)
 - `llm_use: bool`: Use LLM for conflicts (default: False)
 - `perf: str`: fast|balanced|accurate (default: "balanced")
 
 #### `LLMReconciler`
+
 LLM conflict resolution interface.
 
 **Parameters:**
+
 - `api_key: str`: OpenAI API key
 - `model: str`: Model name (default: "gpt-4o-mini")
 - `max_context_tokens: int`: Maximum tokens per request (default: 1000)

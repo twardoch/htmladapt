@@ -9,25 +9,31 @@ nav_order: 3
 ### Core Classes
 
 #### `HTMLExtractMergeTool`
+
 Main interface for extraction and merging operations.
 
 Methods:
+
 - `extract(html: str) -> Tuple[str, str]`: Create superset and subset
 - `merge(edited: str, subset: str, superset: str, original: str) -> str`: Merge content
 
 #### `ProcessingConfig`
+
 Configuration object for customizing behavior.
 
 Parameters:
+
 - `id_prefix: str`: Prefix for generated IDs (default: "xhq")
 - `simi_level: float`: Minimum similarity for fuzzy matching (default: 0.7)
 - `llm_use: bool`: Use LLM for conflicts (default: False)
 - `perf: str`: Processing profile - fast|balanced|accurate (default: "balanced")
 
 #### `LLMReconciler`
+
 Interface for LLM-powered conflict resolution.
 
 Parameters:
+
 - `api_key: str`: OpenAI API key
 - `model: str`: Model name (default: "gpt-4o-mini")
 - `max_context_tokens: int`: Maximum tokens per request (default: 1000)

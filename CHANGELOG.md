@@ -5,6 +5,7 @@ All notable changes to htmladapt are documented here.
 ## [1.0.13] — 2025-01-01
 
 ### Added
+
 - Initial public release on PyPI as `htmladapt`
 - `HTMLExtractMergeTool`: two-phase extract/merge workflow for bidirectional HTML transformation
 - `ProcessingConfig` dataclass for configuring ID prefix and similarity threshold

@@ -13,6 +13,7 @@ HTMLAdapt is a Python-based tool for bidirectional HTML document transformation 
 HTMLAdapt implements a sophisticated two-phase workflow:
 
 ### 1. Extract Phase
+
 Transforms a complex original HTML document into two complementary representations:
 
 - Superset Document: The original HTML enhanced with unique IDs on all text-containing elements
@@ -26,6 +27,7 @@ map_html, comp_html = tool.extract(original_html)
 ```
 
 ### 2. Merge Phase
+
 Intelligently recombines edited content with the original structure using advanced reconciliation algorithms:
 
 ```python
@@ -42,12 +44,14 @@ final_html = tool.merge(
 Maintains all original HTML structure, CSS classes, JavaScript references, and formatting while allowing content modification.
 
 Uses multiple sophisticated algorithms to match content between versions:
+
 - Perfect ID matching for unchanged elements
 - Hash-based signatures for content similarity
 - Fuzzy matching for modified text
 - LLM integration for ambiguous cases
 
 Optimized for large documents with:
+
 - lxml parser for speed (2-3x faster than alternatives)
 - O(n) hash-based matching for most cases
 - Memory-efficient processing
